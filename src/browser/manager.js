@@ -246,7 +246,7 @@ export class BrowserManager {
       '--window-size=1280,860',
       '--window-position=0,0',
       ...(headless ? ['--headless=new'] : []),
-      ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
+      ...(process.getuid?.() === 0 || process.env.CHROMIUM_NO_SANDBOX === '1' ? ['--no-sandbox', '--disable-setuid-sandbox'] : []),
       startUrl,
     ]
 

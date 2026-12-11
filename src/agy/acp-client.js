@@ -449,9 +449,9 @@ export async function probeAgyModels(agyBin) {
     const models = []
     for (const rawLine of stdout.split(/\r?\n/)) {
       const line = rawLine.trim()
-      if (!line || line.startsWith('#') || line.startsWith('─') || /^model\b/i.test(line)) continue
+      if (!line || line.startsWith('#') || line.startsWith('─') || /^(model|fetching)\b/i.test(line)) continue
       const token = line.split(/\s+/)[0].replace(/^[*•-]\s*/, '')
-      if (/^[a-z0-9][a-z0-9._:/-]{2,}$/i.test(token)) {
+      if (/^[a-z0-9][a-z0-9._:/-]{2,}$/i.test(token) && token.includes('-')) {
         if (!models.includes(token)) models.push(token)
       }
     }
