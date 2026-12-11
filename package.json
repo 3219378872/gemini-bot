@@ -1,0 +1,28 @@
+{
+  "name": "gemini-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted Grok-Bot-style multi-agent team powered purely by Google Antigravity CLI (agy), with Web UI, Telegram/Feishu IM, and persistent live VPS browser.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "web:dev": "pnpm --dir web dev",
+    "web:build": "pnpm --dir web build",
+    "build": "pnpm --dir web build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "ws": "^8.18.3"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.52.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

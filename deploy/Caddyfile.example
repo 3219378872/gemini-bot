@@ -1,0 +1,10 @@
+bot.example.com {
+    encode zstd gzip
+
+    reverse_proxy 127.0.0.1:18780 {
+        # Keep SSE (/api/events) unbuffered for instant token streaming
+        flush_interval -1
+        header_up Host {host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

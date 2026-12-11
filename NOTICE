@@ -1,0 +1,10 @@
+Gemini Bot
+Copyright 2026
+
+This product includes software derived from DS Bot (https://github.com/Fei-Craft/DS-Bot),
+licensed under the Apache License, Version 2.0:
+- src/im/platforms/{telegram,feishu,media,retry,socket}.js
+- src/im/{format,markdown-code}.js
+- src/agy/{lines,jsonrpc,tool-schema,mcp,mcp-stdio}.js
+
+See http://www.apache.org/licenses/LICENSE-2.0 for the full license text.

@@ -1,0 +1,30 @@
+[Unit]
+Description=Gemini Bot (Pure Antigravity CLI Multi-Agent Team + PostgreSQL + Web + IM + Live Browser)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=geminibot
+Group=geminibot
+WorkingDirectory=/opt/gemini-bot
+Environment=NODE_ENV=production
+Environment=GEMINI_BOT_HOST=127.0.0.1
+Environment=GEMINI_BOT_PORT=18780
+Environment=DATABASE_URL=postgresql://geminibot:CHANGE_ME@127.0.0.1:5432/geminibot
+Environment=GEMINI_BOT_DATA_DIR=/home/geminibot/.gemini-bot
+Environment=GEMINI_BOT_PUBLIC_URL=https://bot.example.com
+Environment=GEMINI_BOT_TRUSTED_HOSTS=bot.example.com
+Environment=GEMINI_BOT_COOKIE_SECURE=1
+# Optional: set a fixed login password (otherwise use the printed access token)
+# Environment=GEMINI_BOT_PASSWORD=change-me-strong-password
+# Optional: point to custom agy binary path
+# Environment=AGY_BIN=/home/geminibot/.local/bin/agy
+Environment=AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1
+ExecStart=/usr/bin/node /opt/gemini-bot/src/index.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
