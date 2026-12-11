@@ -201,7 +201,11 @@ export class BrowserManager {
 
     // Prefer headed Chromium inside Xvfb + x11vnc for full live noVNC takeover
     if (hasXvfb && hasX11vnc) {
-      const displayNum = this.nextDisplayNum++
+      let displayNum = this.nextDisplayNum
+      while (existsSync(`/tmp/.X${displayNum}-lock`) || existsSync(`/tmp/.X11-unix/X${displayNum}`)) {
+        displayNum += 1
+      }
+      this.nextDisplayNum = displayNum + 1
       const display = `:${displayNum}`
       const vncPort = await findFreePort()
       inst.displayNum = displayNum
@@ -211,12 +215,15 @@ export class BrowserManager {
         stdio: 'ignore',
       })
       inst.xvfbProc = xvfb
-      await new Promise(r => setTimeout(r, 450))
+      const xSock = `/tmp/.X11-unix/X${displayNum}`
+      for (let i = 0; i < 30 && !existsSync(xSock); i++) {
+        await new Promise(r => setTimeout(r, 100))
+      }
 
       const vnc = spawn('x11vnc', [
         '-display', display,
         '-rfbport', String(vncPort),
-        '-localhost',
+        '-listen', '127.0.0.1',
         '-nopw',
         '-forever',
         '-shared',
